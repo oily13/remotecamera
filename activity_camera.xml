@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="#99000000"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ready"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Starting Bluetooth…"
+            android:textColor="#CCCCCC"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#99000000"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/timer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="00:00"
+            android:textColor="#FFFFFF"
+            android:textSize="40sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnStart" android:layout_width="0dp" android:layout_height="64dp"
+                android:layout_weight="1" android:layout_margin="3dp" android:backgroundTint="#FF3B30"
+                android:text="Start" android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnPause" android:layout_width="0dp" android:layout_height="64dp"
+                android:layout_weight="1" android:layout_margin="3dp" android:backgroundTint="#FFD60A"
+                android:text="Pause" android:textColor="#111111" />
+            <Button android:id="@+id/btnStop" android:layout_width="0dp" android:layout_height="64dp"
+                android:layout_weight="1" android:layout_margin="3dp" android:backgroundTint="#E8E8E6"
+                android:text="Stop" android:textColor="#111111" />
+            <Button android:id="@+id/btnSave" android:layout_width="0dp" android:layout_height="64dp"
+                android:layout_weight="1" android:layout_margin="3dp" android:backgroundTint="#30D158"
+                android:text="Save" android:textColor="#062B12" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnFlip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:text="Flip camera" />
+    </LinearLayout>
+</FrameLayout>
