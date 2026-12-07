@@ -11,8 +11,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Put files in their folders
+        run: |
+          SRC=app/src/main
+          mkdir -p $SRC/java/com/remotecam/app $SRC/res/layout $SRC/res/values gradle/wrapper
+          if [ -f "build.gradle (1).kts" ]; then cp "build.gradle (1).kts" app/build.gradle.kts; fi
+          if [ -f AndroidManifest.xml ]; then cp AndroidManifest.xml $SRC/; fi
+          for f in *.kt; do cp "$f" $SRC/java/com/remotecam/app/; done
+          for f in activity_*.xml; do cp "$f" $SRC/res/layout/; done
+          if [ -f themes.xml ]; then cp themes.xml $SRC/res/values/; fi
+          if [ -f gradle-wrapper.jar ]; then cp gradle-wrapper.jar gradle/wrapper/; fi
+          if [ -f gradle-wrapper.properties ]; then cp gradle-wrapper.properties gradle/wrapper/; fi
+          find app gradle -type f
       - name: Build debug APK
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: RemoteCamera-apk
